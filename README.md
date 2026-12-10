@@ -1,43 +1,29 @@
-# Kuis PAB — Perpustakaan Mini (Starter)
+# Perpustakaan Mini — Kuis PAB
 
-Proyek starter untuk Kuis Pengembangan Aplikasi Bergerak (SIF502), studi kasus
-**Perpustakaan Mini**. Baca naskah soal kuis sebelum mulai:
-[Naskah-Soal-Perpustakaan-Mini.pdf](Naskah-Soal-Perpustakaan-Mini.pdf).
+Aplikasi Android Perpustakaan Mini yang dikembangkan dengan Jetpack Compose, ViewModel, Coroutines, dan Repository Pattern.
 
-> Saat mengumpulkan, ganti seluruh isi README ini dengan jawaban yang diminta
-> pada Bagian I naskah soal (maksimal 3 baris).
+## Screenshot Aplikasi
 
-## Cara mengambil proyek
+| Indikator Loading | Daftar Buku | Detail Buku |
+| :---: | :---: | :---: |
+| ![Loading](screenshots/01_loading.png) | ![Daftar Buku](screenshots/02_list.png) | ![Detail Buku](screenshots/03_detail.png) |
 
-1. Tekan tombol **Use this template → Create a new repository** di kanan atas halaman ini.
-2. Beri nama `pab-perpustakaan-mini-NIM` (ganti NIM dengan NIM Anda) dan pilih **Public**.
-3. Clone repository milik Anda:
+## Fitur & Implementasi
 
-   ```bash
-   git clone https://github.com/USERNAME/pab-perpustakaan-mini-NIM.git
-   ```
+1. **T1 — Data & Navigasi Layar**:
+   - Menampilkan daftar buku buatan sendiri di `BookData.kt`.
+   - Navigasi antar dua layar (`BookListScreen` ke `BookDetailScreen`) menggunakan `NavHost`.
+   - Mengirim ID buku sebagai argumen navigasi (`detail/{bookId}`).
+   - Tombol kembali `←` dan tombol *back* ponsel mengembalikan ke layar daftar.
 
-4. Buka folder hasil clone di Android Studio, tunggu Gradle sync selesai, lalu jalankan.
-   Layar masih kosong. Itu normal.
-5. Buka **View → Tool Windows → TODO** untuk melihat semua bagian yang harus dikerjakan.
+2. **T2 — Coroutine & Loading State**:
+   - Mengambil data buku secara asynchronous menggunakan `suspend fun` dan Coroutines.
+   - Menampilkan `CircularProgressIndicator` saat `isLoading == true`.
 
-## Isi proyek
+3. **T3 — Repository Pattern**:
+   - Memindahkan fungsi pengambilan data ke `BookRepository.kt`.
+   - `BookViewModel` menerima `BookRepository` via *constructor injection*.
+   - ViewModel dan UI terpisah sepenuhnya dari sumber data.
 
-```
-app/src/main/java/id/uii/pab/perpustakaanmini/
-├── MainActivity.kt                ← ada TODO (T1, T2)
-├── model/Book.kt                  ← SUDAH JADI, jangan diubah
-├── data/BookData.kt               ← ada TODO (T1)
-├── data/BookRepository.kt         ← ada TODO (T3)
-├── ui/BookViewModel.kt            ← ada TODO (T2, T3)
-├── ui/BookListScreen.kt           ← ada TODO (T1, T2)
-├── ui/BookDetailScreen.kt         ← ada TODO (T1)
-└── ui/theme/                      ← SUDAH JADI
-```
-
-## Aturan singkat
-
-- Tulis kode hanya di bagian bertanda `// TODO`.
-- Jangan mengubah `build.gradle.kts`, menambah library, atau menambah dependency.
-- Aplikasi harus berjalan tanpa internet.
-- Commit dan push ke repository Anda sebelum waktu kuis berakhir.
+4. **Bonus — Tombol Muat Ulang**:
+   - Tombol *"Muat Ulang"* pada layar daftar untuk menyegarkan dan memuat ulang data buku.
