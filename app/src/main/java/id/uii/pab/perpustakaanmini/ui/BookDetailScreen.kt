@@ -14,45 +14,52 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import id.uii.pab.perpustakaanmini.model.Book
 
+import androidx.compose.material3.Surface
+
 @Composable
 fun BookDetailScreen(
     book: Book?,
     onBack: () -> Unit
 ) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp)
+    Surface(
+        modifier = Modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.background
     ) {
-        IconButton(onClick = onBack) {
-            Text(
-                text = "←",
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.Bold
-            )
-        }
-        Spacer(modifier = Modifier.height(8.dp))
-
-        if (book == null) {
-            Text(text = "Buku tidak ditemukan")
-        } else {
-            Text(
-                text = book.title,
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Bold
-            )
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(16.dp)
+        ) {
+            IconButton(onClick = onBack) {
+                Text(
+                    text = "←",
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.Bold
+                )
+            }
             Spacer(modifier = Modifier.height(8.dp))
-            Text(text = book.author)
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(text = "Tahun terbit: ${book.year}")
-            Spacer(modifier = Modifier.height(16.dp))
-            Text(
-                text = "Sinopsis",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold
-            )
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(text = book.synopsis)
+
+            if (book == null) {
+                Text(text = "Buku tidak ditemukan")
+            } else {
+                Text(
+                    text = book.title,
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(text = book.author)
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(text = "Tahun terbit: ${book.year}")
+                Spacer(modifier = Modifier.height(16.dp))
+                Text(
+                    text = "Sinopsis",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(text = book.synopsis)
+            }
         }
     }
 }
