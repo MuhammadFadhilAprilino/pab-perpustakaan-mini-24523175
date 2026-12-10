@@ -1,7 +1,4 @@
 # Perpustakaan Mini — Kuis PAB
-
-Aplikasi Android Perpustakaan Mini yang dikembangkan dengan Jetpack Compose, ViewModel, Coroutines, dan Repository Pattern.
-
 ## Screenshot Aplikasi
 
 | Indikator Loading | Daftar Buku | Detail Buku |
